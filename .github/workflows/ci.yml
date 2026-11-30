@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: agentica-lang/agentica
-          ref: 7e6f43647cd54f1b6a6163c99a6af6acad006325 # 0.38.0
+          ref: f59e9debb77f110b33dde6d7cfea27730c6f3e20 # 0.40.0
           path: agentica
 
       - uses: actions/setup-node@v7

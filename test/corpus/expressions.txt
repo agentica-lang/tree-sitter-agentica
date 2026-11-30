@@ -600,6 +600,154 @@ puts(lines)
       (identifier))))
 
 ==================
+Pipe chain continued on the next lines
+==================
+
+total = xs
+  |> map(&double)
+  # a comment line between
+  |> sum()
+puts(total)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (pipe
+      (pipe
+        (identifier)
+        (pipe_target
+          (call
+            (identifier)
+            (argument_list
+              (function_reference
+                (identifier))))))
+      (comment)
+      (pipe_target
+        (call
+          (identifier)
+          (argument_list)))))
+  (call
+    (identifier)
+    (argument_list
+      (identifier))))
+
+==================
+Pipe chain inside a call and a block
+==================
+
+def main() -> Void
+  puts(
+    xs
+      |> map(&double)
+      |> join(",")
+  )
+  xs.each do |x|
+    y = x
+      |> to_s()
+      |> upcase()
+    puts(y)
+  end
+  z = 1
+end
+
+---
+
+(source_file
+  (function_definition
+    (identifier)
+    (parameters)
+    (type
+      (type_identifier))
+    (body
+      (call
+        (identifier)
+        (argument_list
+          (pipe
+            (pipe
+              (identifier)
+              (pipe_target
+                (call
+                  (identifier)
+                  (argument_list
+                    (function_reference
+                      (identifier))))))
+            (pipe_target
+              (call
+                (identifier)
+                (argument_list
+                  (string
+                    (string_content))))))))
+      (method_call
+        (identifier)
+        (identifier)
+        (block
+          (block_parameters
+            (block_parameter
+              (identifier)))
+          (body
+            (assignment
+              (identifier)
+              (pipe
+                (pipe
+                  (identifier)
+                  (pipe_target
+                    (call
+                      (identifier)
+                      (argument_list))))
+                (pipe_target
+                  (call
+                    (identifier)
+                    (argument_list)))))
+            (call
+              (identifier)
+              (argument_list
+                (identifier))))))
+      (assignment
+        (identifier)
+        (integer)))))
+
+==================
+A pipe chain does not take the statement after it
+==================
+
+a = xs
+  |> map(&double)
+b = 2
+c = xs
+  |> sum()
+d = 3
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (pipe
+      (identifier)
+      (pipe_target
+        (call
+          (identifier)
+          (argument_list
+            (function_reference
+              (identifier)))))))
+  (assignment
+    (identifier)
+    (integer))
+  (assignment
+    (identifier)
+    (pipe
+      (identifier)
+      (pipe_target
+        (call
+          (identifier)
+          (argument_list)))))
+  (assignment
+    (identifier)
+    (integer)))
+
+==================
 Nested builtin names
 ==================
 
