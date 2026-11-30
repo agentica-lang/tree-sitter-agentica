@@ -748,6 +748,35 @@ d = 3
     (integer)))
 
 ==================
+A blank line ends the chain before a leading pipe
+==================
+
+def f() -> Int
+  y = xs
+
+  |> sum()
+  y
+end
+
+---
+
+(source_file
+  (function_definition
+    (identifier)
+    (parameters)
+    (type
+      (type_identifier))
+    (body
+      (assignment
+        (identifier)
+        (identifier))
+      (ERROR)
+      (call
+        (identifier)
+        (argument_list))
+      (identifier))))
+
+==================
 Nested builtin names
 ==================
 
