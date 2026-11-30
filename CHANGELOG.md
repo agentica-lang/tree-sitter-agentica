@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Agentica 0.40.0 syntax. CI validates the grammar against that release.
+
+### Added
+
+- A line that starts with `|>` continues the line before it, so a pipe chain can span lines without parentheses, as `agentica fmt` writes it. Comment lines between the two are skipped; a blank line ends the chain.
+
 ## [0.10.0] - 2026-11-25
 
 Agentica 0.38.0 syntax. CI validates the grammar against that release.

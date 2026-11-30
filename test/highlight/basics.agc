@@ -251,3 +251,10 @@ user&.save(1)
 done = list&.empty?
 #          ^ operator
 #            ^ property
+
+total = xs
+  |> map(&double)
+# ^^ operator
+#    ^ function.call
+  |> sum()
+# ^^ operator
