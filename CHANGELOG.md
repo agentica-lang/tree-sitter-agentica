@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-30
+
 Agentica 0.40.0 syntax. CI validates the grammar against that release.
 
 ### Added
@@ -242,6 +244,7 @@ Agentica 0.30.x syntax.
   and the `quadratic-append` rule, which warns on `xs = xs.push(y)` and String
   `s += t` inside `while`/`for` loops, with rule tests.
 
+[0.11.0]: https://github.com/agentica-lang/tree-sitter-agentica/releases/tag/v0.11.0
 [0.10.0]: https://github.com/agentica-lang/tree-sitter-agentica/releases/tag/v0.10.0
 [0.9.0]: https://github.com/agentica-lang/tree-sitter-agentica/releases/tag/v0.9.0
 [0.8.0]: https://github.com/agentica-lang/tree-sitter-agentica/releases/tag/v0.8.0
