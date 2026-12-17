@@ -471,3 +471,94 @@ end
           (identifier)
           (body
             (integer)))))))
+
+==================
+Comptime for and if
+==================
+
+def row[T](value: T) -> List[String]
+  comptime for field in T.members do
+    comptime if field.type == Int
+      a = value[field]
+    elsif field.name == "name"
+      b = 1
+    else
+      c = 2
+    end
+  end
+end
+
+---
+
+(source_file
+  (function_definition
+    (identifier)
+    (type_parameters
+      (type_identifier))
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (type_identifier))))
+    (type
+      (type_identifier)
+      (type_arguments
+        (type
+          (type_identifier))))
+    (body
+      (for
+        (identifier)
+        (call
+          (type_identifier)
+          (identifier))
+        (body
+          (if
+            (binary
+              (field_access
+                (identifier)
+                (identifier))
+              (type_identifier))
+            (body
+              (assignment
+                (identifier)
+                (index
+                  (identifier)
+                  (identifier))))
+            (elsif
+              (binary
+                (field_access
+                  (identifier)
+                  (identifier))
+                (string
+                  (string_content)))
+              (body
+                (assignment
+                  (identifier)
+                  (integer))))
+            (else
+              (body
+                (assignment
+                  (identifier)
+                  (integer))))))))))
+
+==================
+Comptime is a reserved word
+:error
+==================
+
+def f() -> Bool
+  x = comptime!=1
+end
+
+---
+
+==================
+Comptime as a variable is a syntax error
+:error
+==================
+
+def f() -> Void
+  comptime = 1
+end
+
+---

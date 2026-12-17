@@ -16,7 +16,11 @@ rule:
         stopBy: end
         any:
           - kind: while
-          - kind: for
+          - all:
+              - kind: for
+              # A `comptime for` is unrolled per field: no loop at run time.
+              - not:
+                  regex: ^comptime\s
     - any:
         - pattern: $X = $X.push($Y)
         - all:

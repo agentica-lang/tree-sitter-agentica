@@ -14,6 +14,8 @@ ast-grep test --skip-snapshot-tests
 
 Metavariables are names: `$X` can stand for an expression, a name, or a statement, but not where the grammar needs a type name. For example, `x: $T = 1` does not parse, and `$T(name: $N)` parses as a `call`, not a `construct`. Match types with a `kind` or `regex` rule instead.
 
+An attribute line (`@Derive(key)`) is part of its definition, so a `def` or `struct` pattern misses a definition that has one; `{kind: function_definition, has: {field: name, pattern: $F}}` matches with and without attributes (`struct_definition` for a struct).
+
 ## Example rule
 
 `rules/quadratic-append.yml` warns on `xs = xs.push(y)` and on `s += t` when `s` is a String (assigned a string literal, declared `String`, or `t` holds a string literal outside any call) inside a `while` or `for` loop. Each pass copies the whole value, so the loop is quadratic.

@@ -19,6 +19,10 @@ The grammar accepts a small superset of the [Agentica interpreter](https://githu
 - A leading `.name`, `&.name` or `|>` continues the line before also where the interpreter rejects it (the first line of a body, or after a type annotation such as `-> Void`).
 - An `extern` block accepts any type in a signature and a default value is not rejected; the interpreter reports `PARSE-EXTERN-TYPE`, `PARSE-EXTERN-DEFAULT` and the other `PARSE-EXTERN-` codes. `extern`, `callback`, `resource`, `compute`, `free` and `out` are keywords where an extern member or parameter starts and ordinary names elsewhere.
 - An `extern module` block parses `out` parameters, `...`, `= "c_name"` and `C.` types too; the interpreter reports `PARSE-EXTERN-MODULE` and `PARSE-EXTERN-TYPE` for them. A `callback` or `struct` line, or a `free:` after a resource, is a syntax error here.
+- An attribute may span lines, and blank lines, comments and doc lines may stand between it and its `struct` or `def`; the interpreter reports `PARSE-UNEXPECTED-TOKEN` and `PARSE-ATTRIBUTE-PLACE`. A C struct of an `extern` block may have one too.
+- `comptime` may stand on the line before its `for` or `if`, and any `for` iterable or `if` condition is accepted after it.
+- `host module` needs no space before the name: `host moduleSerial` parses as `host module Serial`.
+- A `host module` block parses `compute def`, `out` parameters, `...`, `= "c_name"` and `C.` types too; the interpreter reports `PARSE-HOST-MODULE` or another error for them.
 - `µ` is accepted in names, including before `!=`; it is the ast-grep expando character.
 - A regex literal may repeat a flag (`/a/ii`) and may hold `#{` as text; the interpreter rejects both.
 - A one-line `def` may return `Void` (`def f() -> Void = puts(1)`); the interpreter reports `PARSE-UNEXPECTED-TOKEN` at the `=`.

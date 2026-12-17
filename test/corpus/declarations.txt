@@ -1360,3 +1360,163 @@ end
           (type_identifier)
           (type_identifier))
         (type_identifier)))))
+
+==================
+Attributes above structs and functions
+==================
+
+## A user.
+@Derive(to_map, Orm.row, key,)
+struct User
+  name: String
+end
+
+module Shapes
+  @ Derive(key)
+  @Other(a) # why
+  struct Dot
+    x: Int
+  end
+end
+
+@Derivation(fields)
+def fields[T](value: T) -> Int = 1
+
+---
+
+(source_file
+  (comment)
+  (struct_definition
+    (attribute
+      (type_identifier)
+      (attribute_argument
+        (identifier))
+      (attribute_argument
+        (type_identifier)
+        (identifier))
+      (attribute_argument
+        (identifier)))
+    (type_identifier)
+    (field_declaration
+      (identifier)
+      (type
+        (type_identifier))))
+  (module_block
+    (type_identifier)
+    (struct_definition
+      (attribute
+        (type_identifier)
+        (attribute_argument
+          (identifier)))
+      (attribute
+        (type_identifier)
+        (attribute_argument
+          (identifier)))
+      (comment)
+      (type_identifier)
+      (field_declaration
+        (identifier)
+        (type
+          (type_identifier)))))
+  (function_definition
+    (attribute
+      (type_identifier)
+      (attribute_argument
+        (identifier)))
+    (identifier)
+    (type_parameters
+      (type_identifier))
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (type_identifier))))
+    (type
+      (type_identifier))
+    (integer)))
+
+==================
+An attribute above an enum is a syntax error
+:error
+==================
+
+@Derive(key)
+enum Color
+  Red
+end
+
+---
+
+==================
+Host module block
+==================
+
+## A host module declaration.
+host  module Serial
+  ## A serial port resource.
+  resource Port
+
+  def open(port: Int) -> Result[Port]
+  def close(port: Port) -> Void
+end
+
+def connect(host: String) -> String
+  host = host.strip
+  host
+end
+
+host = 1
+host.size
+
+---
+
+(source_file
+  (comment)
+  (host_module_block
+    (type_identifier)
+    (comment)
+    (module_resource_definition
+      (type_identifier))
+    (extern_function_definition
+      (identifier)
+      (extern_parameters
+        (extern_parameter
+          (identifier)
+          (type
+            (type_identifier))))
+      (type
+        (type_identifier)
+        (type_arguments
+          (type
+            (type_identifier)))))
+    (extern_function_definition
+      (identifier)
+      (extern_parameters
+        (extern_parameter
+          (identifier)
+          (type
+            (type_identifier))))
+      (type
+        (type_identifier))))
+  (function_definition
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (type_identifier))))
+    (type
+      (type_identifier))
+    (body
+      (assignment
+        (identifier)
+        (field_access
+          (identifier)
+          (identifier)))
+      (identifier)))
+  (assignment
+    (identifier)
+    (integer))
+  (field_access
+    (identifier)
+    (identifier)))
