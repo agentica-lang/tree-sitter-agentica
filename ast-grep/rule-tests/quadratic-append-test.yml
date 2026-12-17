@@ -32,6 +32,14 @@ valid:
       end
       return count
     end
+  - |
+    def row(user: User) -> List[String]
+      cells: List[String] = []
+      comptime for field in User.members
+        cells = cells.push(field.name)
+      end
+      cells
+    end
 invalid:
   - |
     def f(xs: List[Int]) -> List[Int]
@@ -74,4 +82,14 @@ invalid:
         s += x + ", "
       end
       return s
+    end
+  - |
+    def rows(users: List[User]) -> List[String]
+      cells: List[String] = []
+      for user in users
+        comptime for field in User.members
+          cells = cells.push(field.name)
+        end
+      end
+      cells
     end

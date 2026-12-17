@@ -1372,7 +1372,7 @@ struct User
 end
 
 module Shapes
-  @Derive(key)
+  @ Derive(key)
   @Other(a) # why
   struct Dot
     x: Int
@@ -1452,7 +1452,7 @@ Host module block
 ==================
 
 ## A host module declaration.
-host module Serial
+host  module Serial
   ## A serial port resource.
   resource Port
 

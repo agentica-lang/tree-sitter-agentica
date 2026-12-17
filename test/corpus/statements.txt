@@ -477,7 +477,7 @@ Comptime for and if
 ==================
 
 def row[T](value: T) -> List[String]
-  comptime for field in T.members
+  comptime for field in T.members do
     comptime if field.type == Int
       a = value[field]
     elsif field.name == "name"
