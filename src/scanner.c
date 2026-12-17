@@ -46,7 +46,7 @@ typedef struct {
 static const char *const RESERVED[] = {
   "def", "struct", "enum", "case", "do", "import", "export", "end", "if",
   "elsif", "else", "while", "for", "in", "return", "try", "true", "false",
-  "nil", "and", "or", "not",
+  "nil", "and", "or", "not", "comptime",
 };
 
 static bool is_word_start(int32_t c) {
@@ -346,7 +346,7 @@ bool tree_sitter_agentica_external_scanner_scan(void *payload, TSLexer *lexer,
                    valid_symbols[NIL_BEFORE_NEQ] || valid_symbols[PRIVATE];
   if (!want_word || !is_word_start(lexer->lookahead)) return false;
 
-  char word[8];
+  char word[9];
   size_t length = 0;
   while (is_word_char(lexer->lookahead)) {
     if (length < sizeof(word) - 1) word[length] = (char)lexer->lookahead;

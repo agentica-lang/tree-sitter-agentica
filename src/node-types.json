@@ -273,6 +273,58 @@
     }
   },
   {
+    "type": "attribute",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "attribute_argument",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "attribute_argument",
+    "named": true,
+    "fields": {
+      "module": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "binary",
     "named": true,
     "fields": {
@@ -1195,6 +1247,16 @@
     "type": "function_definition",
     "named": true,
     "fields": {
+      "attribute": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute",
+            "named": true
+          }
+        ]
+      },
       "body": {
         "multiple": false,
         "required": false,
@@ -1343,6 +1405,36 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "host_module_block",
+    "named": true,
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "extern_function_definition",
+            "named": true
+          },
+          {
+            "type": "module_resource_definition",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -2567,6 +2659,10 @@
           "named": true
         },
         {
+          "type": "host_module_block",
+          "named": true
+        },
+        {
           "type": "import",
           "named": true
         },
@@ -2620,6 +2716,16 @@
     "type": "struct_definition",
     "named": true,
     "fields": {
+      "attribute": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute",
+            "named": true
+          }
+        ]
+      },
       "field": {
         "multiple": true,
         "required": false,
@@ -3054,6 +3160,10 @@
     "named": false
   },
   {
+    "type": "@",
+    "named": false
+  },
+  {
     "type": "[",
     "named": false
   },
@@ -3085,6 +3195,10 @@
     "type": "comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "comptime",
+    "named": false
   },
   {
     "type": "compute",
@@ -3161,6 +3275,10 @@
   {
     "type": "heredoc_end",
     "named": true
+  },
+  {
+    "type": "host module",
+    "named": false
   },
   {
     "type": "identifier",

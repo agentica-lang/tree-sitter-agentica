@@ -31,6 +31,9 @@
 (module_block
   name: (type_identifier) @name) @definition.module
 
+(host_module_block
+  name: (type_identifier) @name) @definition.module
+
 (import
   alias: (type_identifier) @name) @definition.module
 

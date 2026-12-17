@@ -18,6 +18,8 @@
   "do"
   "extern"
   "module"
+  "host module"
+  "comptime"
   "compute"
   "callback"
   "resource"
@@ -100,6 +102,19 @@
 
 (constant_definition
   name: (type_identifier) @constant)
+
+(host_module_block
+  name: (type_identifier) @module)
+
+(attribute
+  "@" @attribute
+  name: (type_identifier) @attribute)
+
+(attribute_argument
+  module: (type_identifier) @module)
+
+(attribute_argument
+  name: (identifier) @function)
 
 ; Calls
 

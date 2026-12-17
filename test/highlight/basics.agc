@@ -258,3 +258,32 @@ total = xs
 #    ^ function.call
   |> sum()
 # ^^ operator
+
+@Derive(key, Orm.row)
+# <- attribute
+#^ attribute
+#       ^ function
+#            ^ module
+#                ^ function
+struct User
+  name: String
+end
+
+host module Serial
+# <- keyword
+#           ^ module
+  resource Port
+# ^ keyword
+end
+
+def cells[T](value: T) -> Void
+  comptime for field in T.members
+# ^ keyword
+#          ^ keyword.repeat
+    comptime if field.type == Int
+#   ^ keyword
+#            ^ keyword.conditional
+      puts(value[field])
+    end
+  end
+end

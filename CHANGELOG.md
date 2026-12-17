@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Agentica 0.46.0 syntax. CI validates the grammar against that release.
+
+### Added
+
+- `comptime for` and `comptime if` parse as the `for` and `if` nodes, with a `comptime` token first.
+- An attribute line above a struct or a function, `@Derive(key, Orm.row)` or `@Derivation(row)`, parses as an `attribute` of the definition, with an `attribute_argument` for each name.
+- `host module Name ... end` parses as `host_module_block`. `host` alone stays a name.
+- Highlights for the new forms. Tags for host modules.
+
+### Changed
+
+- **Breaking:** `comptime` is a reserved word, as in Agentica 0.45.0, so it is no longer a name.
+
 ## [0.11.0] - 2026-11-30
 
 Agentica 0.40.0 syntax. CI validates the grammar against that release.

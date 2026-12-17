@@ -73,7 +73,7 @@ module.exports = grammar({
     global: _ => [
       'def', 'struct', 'enum', 'case', 'do', 'import', 'export', 'end', 'if',
       'elsif', 'else', 'while', 'for', 'in', 'return', 'try', 'true', 'false',
-      'nil', 'and', 'or', 'not',
+      'nil', 'and', 'or', 'not', 'comptime',
     ],
   },
 
@@ -105,6 +105,7 @@ module.exports = grammar({
       $.reexport,
       $.extern_block,
       $.extern_module_block,
+      $.host_module_block,
       $.module_block,
     ),
 
@@ -210,6 +211,16 @@ module.exports = grammar({
       $.module_resource_definition,
     ),
 
+    // `host module Name ... end` declares functions that the host VM provides.
+    // `host module` is one token, so `host` alone stays a name.
+    host_module_block: $ => seq(
+      alias(token(/host[ \t]+module/), 'host module'),
+      field('name', $.type_identifier),
+      $._newline,
+      repeat(choice(seq(field('member', $._extern_module_member), $._newline), $._newline)),
+      'end',
+    ),
+
     module_resource_definition: $ => seq(
       'resource',
       field('name', $.type_identifier),
@@ -281,8 +292,31 @@ module.exports = grammar({
       field('type', $.type),
     ),
 
+    // `@Derive(key, Orm.row)`, on the line directly above a struct or a def.
+    attribute: $ => seq(
+      '@',
+      field('name', $.type_identifier),
+      '(',
+      commaSep1(field('argument', $.attribute_argument)),
+      ')',
+    ),
+
+    attribute_argument: $ => seq(
+      optional(seq(field('module', $.type_identifier), '.')),
+      field('name', $.identifier),
+    ),
+
+    _attribute_line: $ => seq(field('attribute', $.attribute), $._newline),
+
+    // The prefixes are rules of their own so that a declaration or a statement
+    // with one shares its parser states with the plain form.
+    _def: $ => seq(repeat($._attribute_line), 'def'),
+    _struct: $ => seq(repeat($._attribute_line), 'struct'),
+    _if: _ => seq(optional('comptime'), 'if'),
+    _for: _ => seq(optional('comptime'), 'for'),
+
     function_definition: $ => seq(
-      'def',
+      $._def,
       field('name', $.identifier),
       optional(field('type_parameters', $.type_parameters)),
       field('parameters', $.parameters),
@@ -307,7 +341,7 @@ module.exports = grammar({
     ),
 
     struct_definition: $ => seq(
-      'struct',
+      $._struct,
       field('name', $.type_identifier),
       optional(field('type_parameters', $.type_parameters)),
       $._newline,
@@ -403,7 +437,7 @@ module.exports = grammar({
     return: $ => prec.right(seq('return', optional(field('value', choice($._expression, $.case))))),
 
     if: $ => seq(
-      'if',
+      $._if,
       field('condition', $._expression),
       $._newline,
       content($, 'consequence'),
@@ -431,7 +465,7 @@ module.exports = grammar({
     ),
 
     for: $ => seq(
-      'for',
+      $._for,
       field('variable', $.identifier),
       'in',
       field('iterable', $._expression),
